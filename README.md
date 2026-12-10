@@ -1,6 +1,8 @@
 # HTML and CSS quickstart
 *Essential notes by Renato Lins*
 
+![Repository Banner](./banner/banner.png)
+
 HTML and CSS are the two core languages of every website you have ever visited. __HTML__ (HyperText Markup Language) describes what is on a page: headings, paragraphs, images, links, forms. __CSS__ (Cascading Style Sheets) describes how it looks: colors, fonts, spacing, layout, animations. The web itself was created by Tim Berners-Lee at CERN around 1989-1991, and the idea of styling pages with a separate language, proposed by Håkon Wium Lie in 1994, became CSS.
 
 This tutorial is written for __complete beginners in programming__. You don't need to know any other language first. We start with how the web and the browser work, then learn HTML from scratch, then CSS (including the box model, Flexbox, CSS Grid and a bit of animation), and finally put everything together by building a simple landing page.

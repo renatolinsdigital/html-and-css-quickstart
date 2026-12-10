@@ -3,7 +3,9 @@
 
 HTML and CSS are the two core languages of every website you have ever visited. __HTML__ (HyperText Markup Language) describes what is on a page: headings, paragraphs, images, links, forms. __CSS__ (Cascading Style Sheets) describes how it looks: colors, fonts, spacing, layout, animations. The web itself was created by Tim Berners-Lee at CERN around 1989-1991, and the idea of styling pages with a separate language, proposed by Håkon Wium Lie in 1994, became CSS.
 
-This tutorial is written for __complete beginners in programming__. You don't need to know any other language first. We start with how the web and the browser work, then learn HTML from scratch, then CSS (including the box model, Flexbox, CSS Grid and a bit of animation), and finally put everything together by building a simple landing page. __No JavaScript is used anywhere in this tutorial.__
+This tutorial is written for __complete beginners in programming__. You don't need to know any other language first. We start with how the web and the browser work, then learn HTML from scratch, then CSS (including the box model, Flexbox, CSS Grid and a bit of animation), and finally put everything together by building a simple landing page.
+
+There is a third language you will meet on the web: __JavaScript__. It adds __behavior__ to a page: reacting to clicks and typing, opening menus, updating content without reloading, and much more. HTML and CSS are the foundation it stands on, so they come first. You will not need JavaScript to follow this tutorial, and the last section points to where you can learn it next.
 
 __HTML and CSS are not "programming languages" in the strict sense:__ HTML is a *markup language* and CSS is a *style sheet language*. They don't have the loops, conditions and functions you will meet in languages such as JavaScript. That is good news for you: they are easier to start with, you see the result of every change immediately in the browser, and almost everything you learn here is still used by every modern framework.
 
@@ -35,7 +37,7 @@ __HTML and CSS are not "programming languages" in the strict sense:__ HTML is a 
 - [24. Responsive design and media queries](#24-responsive-design-and-media-queries)
 - [25. Transitions, transforms and animations](#25-transitions-transforms-and-animations)
 - [26. Custom properties and organizing your CSS](#26-custom-properties-and-organizing-your-css)
-- [27. Project: building a landing page (no JavaScript)](#27-project-building-a-landing-page-no-javascript)
+- [27. Project: building a landing page](#27-project-building-a-landing-page)
 - [Proposed exercises and answers](#proposed-exercises-and-answers)
 - [BONUS - Tools, publishing and next steps](#bonus---tools-publishing-and-next-steps)
 
@@ -59,7 +61,7 @@ A web page is usually described as three layers that work together. A common ana
 
 - __HTML__ is the structure: the walls, doors and rooms. It answers "what is on the page?"
 - __CSS__ is the presentation: the paint, furniture and decoration. It answers "how does it look?"
-- __JavaScript__ is the behavior: the electricity and plumbing. It answers "what does it do?" This language is not covered in this tutorial.
+- __JavaScript__ is the behavior: the electricity and plumbing. It answers "what does it do?" It is a real programming language that reacts to what the visitor does (clicks, typing, scrolling) and changes the page accordingly.
 
 Ps. If you don't want to set anything up yet, you can try the examples of this tutorial in an online playground such as __jsfiddle.net__ or __codepen.io__: type HTML in the HTML box, CSS in the CSS box, and the result appears next to it. Section 2 shows how to work with real files on your own computer, which is what you will do for real projects.
 
@@ -179,7 +181,7 @@ __Networking:__ Handles DNS lookups and HTTP/HTTPS requests, and receives the fi
 
 __Rendering engine:__ The part this tutorial cares about the most. It reads your HTML and CSS and decides what to draw and where. Section 5 explains how.
 
-__JavaScript engine:__ Runs JavaScript code. We don't use it here, but it is what makes pages interactive.
+__JavaScript engine:__ Runs JavaScript code, the language that adds behavior and makes pages interactive.
 
 __Data storage:__ Keeps a __cache__ (copies of files, so repeat visits are faster), cookies and other small pieces of data.
 
@@ -809,7 +811,7 @@ Ps. The last step needs a program running on a server, which is outside the scop
 
 __Buttons:__ `<button>` is the element to use for any button. Inside a form, `type="submit"` sends it, `type="reset"` clears it, and `type="button"` does nothing by itself. Only use `<a>` for navigation to another page or place, and `<button>` for actions.
 
-__Interactive elements without JavaScript:__ The `<details>` element makes a collapsible section that opens and closes when clicked, with no code at all. We use it for the FAQ in the landing page project.
+__Interactive elements built into HTML:__ The `<details>` element makes a collapsible section that opens and closes when clicked, with no code at all. (Anything more elaborate usually needs JavaScript, the language that adds behavior to pages.) We use it for the FAQ in the landing page project.
 
 ```html
 <details>
@@ -1564,7 +1566,7 @@ __Pattern 3: an overlay that covers its parent.__
 
 __Stacking order with `z-index`:__ When positioned elements overlap, the one that comes later in the HTML is drawn on top. `z-index` changes this: a higher number is closer to the viewer. It only works on positioned elements (anything other than `static`) and on the items of Flexbox and Grid containers. Use small numbers and don't enter a race for `z-index: 99999`.
 
-__Smooth scrolling for anchor links:__ Links like `<a href="#features">` jump to an element with that `id`. A single line of CSS makes the page glide instead of jumping, with no JavaScript. If you have a sticky header, `scroll-margin-top` adds an offset so that the target is not hidden behind it.
+__Smooth scrolling for anchor links:__ Links like `<a href="#features">` jump to an element with that `id`. A single line of CSS makes the page glide instead of jumping. If you have a sticky header, `scroll-margin-top` adds an offset so that the target is not hidden behind it.
 
 ```css
 html {
@@ -1903,7 +1905,7 @@ __Testing:__ In DevTools, open the *device toolbar* (`Ctrl + Shift + M`) to pick
 
 ### 25. Transitions, transforms and animations
 
-CSS can animate things on its own, with no JavaScript. There are two tools: __transitions__ (smoothly change from one state to another when something happens, such as hovering) and __keyframe animations__ (a sequence of steps that can run on their own). We'll use both lightly: animation is seasoning, not the main dish.
+CSS can animate things on its own. There are two tools: __transitions__ (smoothly change from one state to another when something happens, such as hovering) and __keyframe animations__ (a sequence of steps that can run on their own). We'll use both lightly: animation is seasoning, not the main dish.
 
 __Transitions:__ Without a transition, a hover effect changes instantly. With one, the browser calculates all the in-between frames.
 
@@ -2132,7 +2134,7 @@ __Good habits:__
 
 ---
 
-### 27. Project: building a landing page (no JavaScript)
+### 27. Project: building a landing page
 
 Time to put everything together. We'll build a complete, responsive landing page for a fictional product called __Sprout__, a plant-care app, using only HTML and CSS. A __landing page__ is a single page whose goal is to present a product and make visitors take an action (here, joining a waiting list).
 
@@ -2372,7 +2374,7 @@ __How it works:__ the steps happen in a fixed order, so the right element is an 
 </section>
 ```
 
-__The FAQ:__ four `<details>` elements. Clicking a `<summary>` opens and closes its question, and the browser does all of the work: no JavaScript and keyboard support included.
+__The FAQ:__ four `<details>` elements. Clicking a `<summary>` opens and closes its question, and the browser does all of the work, keyboard support included.
 
 ```html
 <section class="section" id="faq">
@@ -2651,7 +2653,7 @@ Now the buttons. A `.button` has the shared shape, and a modifier class chooses 
 
 The header is a Flexbox row: the logo on the left, the links in the middle and the button on the right. `justify-content: space-between` distributes them, and `align-items: center` keeps them aligned vertically. `position: sticky; top: 0` keeps the header at the top of the window as the page scrolls, and `z-index` keeps it above the content that slides underneath.
 
-On narrow screens we hide the link list with `display: none`, because it wouldn't fit next to the logo and button. The media query shows it again from 700px upwards. (A mobile menu that opens and closes is normally done with JavaScript, so we skip it. The page is short, and the main "Get started" button remains visible.)
+On narrow screens we hide the link list with `display: none`, because it wouldn't fit next to the logo and button. The media query shows it again from 700px upwards. (A mobile menu that opens and closes needs behavior, which is the job of JavaScript, so we skip it for now. The page is short, and the main "Get started" button remains visible.)
 
 ```css
 /* 5. Header and navigation
@@ -3158,7 +3160,7 @@ You have built a complete page! Here are some ideas to make it your own:
 - Add a "skip to main content" link at the top, visible only when it gets keyboard focus.
 - Add more pages (`about.html`, `contact.html`) that share the same `styles.css`, with a navigation that links them together (Sections 10 and 14).
 - Put your page online (see the BONUS section) and share it with the world.
-- When you are ready for the next step, learn how to make pages interactive with JavaScript in the [JavaScript quickstart](https://github.com/renatolinsdigital/javascript-quickstart).
+- When you are ready for the next step, learn how to add behavior to your pages (a mobile menu that opens, a form that really sends its data, content that updates) with JavaScript in the [JavaScript quickstart](https://github.com/renatolinsdigital/javascript-quickstart).
 
 ---
 
@@ -3647,7 +3649,7 @@ Whichever you choose, keep these points in mind:
 5. __What to learn next__
 
 - __Accessibility and modern CSS:__ for example container queries and CSS nesting.
-- __JavaScript:__ it makes your pages interactive.
+- __JavaScript:__ it adds behavior and makes your pages interactive.
 - __A framework__ such as React or Vue.
 
 The best way to improve is to __build things__. Recreate pages that you like (just for practice), make a portfolio, change the Sprout project until it is yours, and use DevTools to explore how other sites are built. When you feel comfortable, continue with the [JavaScript quickstart](https://github.com/renatolinsdigital/javascript-quickstart) to make your pages interactive.

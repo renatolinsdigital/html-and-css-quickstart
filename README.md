@@ -2136,7 +2136,7 @@ __Good habits:__
 
 ### 27. Project: building a landing page
 
-Time to put everything together. We'll build a complete, responsive landing page for a fictional product called __Sprout__, a plant-care app, using only HTML and CSS. A __landing page__ is a single page whose goal is to present a product and make visitors take an action (here, joining a waiting list).
+Time to put everything together. We'll build a complete, responsive landing page for a fictional product called __Sprout__, a plant-care app, using only HTML and CSS. A __landing page__ is a single page built to present a product and get visitors to take one specific action. On ours, that action is signing up to be emailed when Sprout launches.
 
 ![The finished Sprout landing page](img/landing-page-preview.png)
 

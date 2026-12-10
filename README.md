@@ -7,19 +7,6 @@ This tutorial is written for __complete beginners in programming__. You don't ne
 
 __HTML and CSS are not "programming languages" in the strict sense:__ HTML is a *markup language* and CSS is a *style sheet language*. They don't have the loops, conditions and functions you will meet in languages such as JavaScript. That is good news for you: they are easier to start with, you see the result of every change immediately in the browser, and almost everything you learn here is still used by every modern framework.
 
-```mermaid
-timeline TD
-    title Key moments in the history of HTML and CSS
-    1989 : Tim Berners-Lee proposes the World Wide Web at CERN
-    1991 : The first website goes online and HTML is first described
-    1994 : W3C is founded
-         : Håkon Wium Lie proposes CSS
-    1996 : CSS1 becomes a W3C Recommendation
-    2014 : HTML5 becomes a W3C Recommendation
-    2017 : CSS Grid ships in all major browsers
-    2023 : Container queries and the has selector reach all major browsers
-```
-
 ## Table of Contents
 
 - [1. Considerations: Why to learn HTML and CSS](#1-considerations-why-to-learn-html-and-css)
@@ -70,17 +57,9 @@ __Accessibility matters:__ Well-written HTML is what lets screen readers, keyboa
 
 A web page is usually described as three layers that work together. A common analogy is a house:
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    PAGE["A web page"] --> HTML["HTML - the structure<br/>Walls, doors and rooms<br/>What is on the page?"]
-    PAGE --> CSS["CSS - the presentation<br/>Paint, furniture and decoration<br/>How does it look?"]
-    PAGE -.-> JS["JavaScript - the behavior<br/>Electricity and plumbing<br/>What does it do?<br/>(not covered here)"]
-```
+- __HTML__ is the structure: the walls, doors and rooms. It answers "what is on the page?"
+- __CSS__ is the presentation: the paint, furniture and decoration. It answers "how does it look?"
+- __JavaScript__ is the behavior: the electricity and plumbing. It answers "what does it do?" This language is not covered in this tutorial.
 
 Ps. If you don't want to set anything up yet, you can try the examples of this tutorial in an online playground such as __jsfiddle.net__ or __codepen.io__: type HTML in the HTML box, CSS in the CSS box, and the result appears next to it. Section 2 shows how to work with real files on your own computer, which is what you will do for real projects.
 
@@ -122,20 +101,7 @@ Don't worry about understanding every line right now. Section 8 explains each on
 
 Ps. On Windows, make sure file extensions are visible (in File Explorer: *View > Show > File name extensions*). Otherwise a file named `index.html` may secretly be called `index.html.txt`, and the browser won't treat it as a web page.
 
-__The work cycle:__ From now on, almost everything you do follows the same loop. With the extension __Live Server__ (see the BONUS section) the last step happens automatically every time you save.
-
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart LR
-    E["1. Edit the code<br/>in your editor"] --> S["2. Save the file<br/>Ctrl + S"]
-    S --> R["3. Refresh the browser<br/>F5"]
-    R --> L["4. Look at the result<br/>and DevTools"]
-    L --> E
-```
+__The work cycle:__ From now on, almost everything you do follows the same loop: edit the code in your editor, save the file (`Ctrl + S`), refresh the browser (`F5`), look at the result (and at DevTools), and start again. With the extension __Live Server__ (see the BONUS section) the refresh happens automatically every time you save.
 
 __File and folder naming rules:__ Web servers are often case-sensitive and don't like spaces, so adopt these habits from day one:
 
@@ -163,43 +129,26 @@ Before writing code, let's understand where your code goes once it is written. E
 
 A restaurant is a good analogy: you (the browser) read the menu and place an order, the kitchen (the server) prepares it, and the waiter (the internet) brings back the result.
 
-__The anatomy of a URL:__ The address you type in the browser is called a __URL__ (Uniform Resource Locator). Each part has a job:
+__The anatomy of a URL:__ The address you type in the browser is called a __URL__ (Uniform Resource Locator). Each part has a job.
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart LR
-    URL["https://www.example.com/blog/post.html?id=7#comments"]
-    URL --> A["Scheme<br/>https://<br/>how to talk to the server"]
-    URL --> B["Host<br/>www.example.com<br/>which server to ask"]
-    URL --> C["Path<br/>/blog/post.html<br/>which file on that server"]
-    URL --> D["Query<br/>?id=7<br/>extra information (optional)"]
-    URL --> E["Fragment<br/>#comments<br/>a spot inside the page (optional)"]
-```
+For example, in `https://www.example.com/blog/post.html?id=7#comments`:
+
+| Part | In the example | Its job |
+|---|---|---|
+| Scheme | `https://` | How to talk to the server |
+| Host | `www.example.com` | Which server to ask |
+| Path | `/blog/post.html` | Which file on that server |
+| Query | `?id=7` | Extra information (optional) |
+| Fragment | `#comments` | A spot inside the page (optional) |
 
 __Domain names and DNS:__ Computers find each other using numbers called IP addresses (such as `203.0.113.7`), but humans prefer names like `example.com`. A system called __DNS__ (Domain Name System) works like a phone book that translates names into IP addresses.
 
-__HTTP, requests and responses:__ The browser and the server communicate using a set of rules called __HTTP__ (HyperText Transfer Protocol). Its secure version, __HTTPS__, encrypts the conversation, which is why you see a padlock in the address bar. The browser sends a __request__ ("please give me /index.html") and the server sends a __response__ (the file, plus a status code). A page is usually made of several files, so the browser makes several requests:
+__HTTP, requests and responses:__ The browser and the server communicate using a set of rules called __HTTP__ (HyperText Transfer Protocol). Its secure version, __HTTPS__, encrypts the conversation, which is why you see a padlock in the address bar. The browser sends a __request__ ("please give me /index.html") and the server sends a __response__ (the file, plus a status code). A page is usually made of several files, so the browser makes several requests, one after the other:
 
-```mermaid
-sequenceDiagram
-    participant B as Browser
-    participant D as DNS
-    participant S as Server
-    B->>D: Where is example.com?
-    D-->>B: At 203.0.113.7
-    B->>S: GET /index.html
-    S-->>B: 200 OK + the HTML
-    Note over B: Reads the HTML and finds<br/>a stylesheet and an image
-    B->>S: GET /css/styles.css
-    S-->>B: 200 OK + the CSS
-    B->>S: GET /images/hero.svg
-    S-->>B: 200 OK + the image
-    Note over B: Builds the page<br/>and shows it to you
-```
+1. The browser asks DNS where `example.com` is, and receives an IP address.
+2. It requests `GET /index.html` from the server, which answers `200 OK` together with the HTML.
+3. While reading the HTML, the browser finds a stylesheet and an image, so it requests `/css/styles.css` and `/images/hero.svg`. Each one is answered with `200 OK` and the file.
+4. With everything received, the browser builds the page and shows it to you.
 
 __Status codes:__ Every response starts with a number that tells the browser how it went. You will see these often in the browser's developer tools (Section 6):
 
@@ -221,21 +170,6 @@ Ps. When you double-click an HTML file on your computer, no server is involved: 
 ### 4. Inside the browser: its main parts
 
 A browser is much more than a window that shows pages. It is a big program made of several cooperating components:
-
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    UI["User interface<br/>address bar, tabs, buttons"] --> BE["Browser engine<br/>coordinates everything"]
-    BE --> NET["Networking<br/>sends requests and<br/>receives responses"]
-    BE --> RE["Rendering engine<br/>turns HTML and CSS<br/>into pixels"]
-    BE --> DS["Data storage<br/>cache, cookies, saved settings"]
-    RE --> JS["JavaScript engine<br/>runs scripts<br/>(not covered here)"]
-    RE --> GFX["Graphics layer<br/>draws on your screen"]
-```
 
 __User interface:__ Everything you see around the page: tabs, address bar, back and forward buttons, bookmarks.
 
@@ -267,22 +201,6 @@ __The default stylesheet:__ Every browser ships with its own built-in CSS, calle
 
 When the browser receives your HTML file, it goes through a series of steps (the "critical rendering path") to turn plain text into the page you see:
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    H["HTML file"] -->|"1. parse"| DOM["DOM<br/>a tree of elements"]
-    C["CSS files"] -->|"2. parse"| CSSOM["CSSOM<br/>a tree of style rules"]
-    DOM --> RT["3. Render tree<br/>visible elements + their styles"]
-    CSSOM --> RT
-    RT --> L["4. Layout<br/>size and position of every box"]
-    L --> P["5. Paint<br/>colors, text, borders, shadows"]
-    P --> CO["6. Composite<br/>layers are combined and shown"]
-```
-
 __1. Parsing HTML into the DOM:__ The browser reads your HTML and builds a tree called the __DOM__ (Document Object Model). Each element becomes a __node__ in that tree. Take this tiny page:
 
 ```html
@@ -299,24 +217,19 @@ __1. Parsing HTML into the DOM:__ The browser reads your HTML and builds a tree 
 
 It becomes this tree:
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    html --> head
-    html --> body
-    head --> title
-    title --> t1["text: Hello"]
-    body --> h1
-    body --> p
-    h1 --> t2["text: Welcome"]
-    p --> t3["text: Nice to"]
-    p --> strong
-    p --> t4["text: you."]
-    strong --> t5["text: meet"]
+```text
+html
+├── head
+│   └── title
+│       └── text: Hello
+└── body
+    ├── h1
+    │   └── text: Welcome
+    └── p
+        ├── text: Nice to
+        ├── strong
+        │   └── text: meet
+        └── text: you.
 ```
 
 The family vocabulary of this tree will come back again and again in CSS:
@@ -372,22 +285,11 @@ Don't worry, you can't break anything: __changes made in DevTools are temporary_
 
 __A typical debugging loop:__
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    A["Something looks wrong"] --> B["Right-click it and choose Inspect"]
-    B --> C["Is my rule listed in the Styles pane?"]
-    C -->|"No"| D["Check the selector, the file<br/>path of the stylesheet and typos"]
-    C -->|"Yes, but crossed out"| E["Another rule is winning:<br/>see Section 16"]
-    C -->|"Yes, and active"| F["Check the Computed values<br/>and the box model"]
-    D --> G["Fix it in your file<br/>and refresh"]
-    E --> G
-    F --> G
-```
+1. Right-click the element that looks wrong and choose *Inspect*.
+2. Look for your rule in the *Styles* pane. If it isn't listed, check the selector, the path of the stylesheet and typos.
+3. If it is listed but crossed out, another rule is winning: see Section 16.
+4. If it is listed and active, check the *Computed* values and the box model.
+5. Fix it in your file and refresh the page.
 
 Ps. Firefox has particularly good tools for CSS layouts: its Inspector can display an overlay with the lines and areas of a Grid (Section 23) or the free space of a Flexbox container (Section 22). Chrome and Edge have similar overlays, enabled by clicking the small *grid* or *flex* badges next to an element in the *Elements* panel.
 
@@ -402,20 +304,6 @@ HTML is written as plain text, using __tags__ to wrap pieces of content and tell
 ```
 
 Here `<p>` says "this is a paragraph" and `<strong>` says "this part is important". Notice the second element sits __inside__ the first one. This is called __nesting__.
-
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart LR
-    E["HTML element"] --> O["Opening tag<br/>starts the element"]
-    E --> CT["Content<br/>text and/or other elements"]
-    E --> CL["Closing tag<br/>ends the element"]
-    O --> N["Element name<br/>for example: a"]
-    O --> A["Attributes (optional)<br/>name=value pairs"]
-```
 
 Let's name every part of this link:
 
@@ -507,23 +395,6 @@ Every HTML page follows the same skeleton. Here is the one from Section 2, with 
 </html>
 ```
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart LR
-    HTML["html<br/>the root element"] --> HEAD["head<br/>information ABOUT the page<br/>(not displayed)"]
-    HTML --> BODY["body<br/>the visible content"]
-    HEAD --> M1["meta charset<br/>text encoding"]
-    HEAD --> M2["meta viewport<br/>mobile scaling"]
-    HEAD --> M3["meta description<br/>summary for search engines"]
-    HEAD --> T["title<br/>text of the browser tab"]
-    HEAD --> L["link<br/>connects the CSS file"]
-    BODY --> HDR["header, main, footer ...<br/>the content of your page"]
-```
-
 __`<!DOCTYPE html>`:__ Always the first line. It tells the browser to use the modern, standards-compliant way of interpreting the page. Without it browsers fall back to an old "quirks mode" that renders some things differently.
 
 __`<html lang="en">`:__ The root element that contains everything else. The `lang` attribute declares the page's language (`en`, `pt-BR`, `es`, `fr`...). Screen readers use it to choose the right pronunciation, and browsers use it for translation and spell-checking.
@@ -552,19 +423,6 @@ __Headings:__ HTML has six levels of headings, from `<h1>` (most important) to `
 <h3>Plants for low light</h3>
 <h3>Plants for bright light</h3>
 <h2>Watering</h2>
-```
-
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    H1["h1 - The Complete Guide to Houseplants"] --> A["h2 - Choosing a plant"]
-    H1 --> B["h2 - Watering"]
-    A --> A1["h3 - Plants for low light"]
-    A --> A2["h3 - Plants for bright light"]
 ```
 
 Rules of thumb for headings:
@@ -705,21 +563,16 @@ Tips for good links:
 
 __Understanding paths:__ Whenever one file refers to another (a link, an image, a stylesheet), it uses a __path__. This is where many beginners get stuck, so let's go slowly. Imagine this project:
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    ROOT["my-site/"] --> I["index.html"]
-    ROOT --> A["about.html"]
-    ROOT --> CSS["css/"]
-    ROOT --> IMG["images/"]
-    ROOT --> BLOG["blog/"]
-    CSS --> S["styles.css"]
-    IMG --> LOGO["logo.png"]
-    BLOG --> P1["post-1.html"]
+```text
+my-site/
+├── index.html
+├── about.html
+├── css/
+│   └── styles.css
+├── images/
+│   └── logo.png
+└── blog/
+    └── post-1.html
 ```
 
 Paths are written __relative to the file where you are writing them__:
@@ -822,27 +675,6 @@ You *could* build a whole page out of two meaningless containers: `<div>` (a gen
     <p>&copy; 2026 My Site</p>
   </footer>
 </body>
-```
-
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TB
-    subgraph BODY["body"]
-        direction TB
-        HDR["header<br/>logo and nav"]
-        subgraph MAIN["main"]
-            direction LR
-            ART["article<br/>sections of content"]
-            ASD["aside<br/>related extras"]
-            ART ~~~ ASD
-        end
-        FTR["footer<br/>copyright and links"]
-        HDR ~~~ MAIN ~~~ FTR
-    end
 ```
 
 | Element | Meaning |
@@ -967,19 +799,11 @@ __Common input types:__
 
 __What happens when a form is submitted:__
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    U["The user fills the form<br/>and presses the submit button"] --> V["The browser checks required,<br/>type, min and max rules"]
-    V -->|"Something is invalid"| E["The browser shows a message<br/>and stops"]
-    V -->|"All valid"| B["The browser packs the fields as<br/>name=value pairs"]
-    B --> S["It sends them to the URL in action<br/>using the method (get or post)"]
-    S --> R["The server processes the data<br/>and sends back a response page"]
-```
+1. The user fills in the form and presses the submit button.
+2. The browser checks the rules (`required`, `type`, `min`, `max`...). If something is invalid, it shows a message and stops.
+3. If everything is valid, the browser packs the fields as `name=value` pairs.
+4. It sends them to the URL in `action`, using the `method` (`get` or `post`).
+5. The server processes the data and sends back a response page.
 
 Ps. The last step needs a program running on a server, which is outside the scope of this tutorial. Without one, a form still lets you practice markup and styling; the project in Section 27 includes a form that deliberately sends its data nowhere. If you set `method="get"` and `action="#"`, you can still see the idea in action: after you press submit, the page URL gets a new ending such as `?email=you%40example.com`, which is the form's data traveling in the URL.
 
@@ -1067,21 +891,6 @@ h1 {
 }
 ```
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    R["CSS rule"] --> SEL["Selector<br/>h1<br/>which elements?"]
-    R --> DB["Declaration block<br/>between { and }"]
-    DB --> D1["Declaration<br/>color: darkgreen;"]
-    DB --> D2["Declaration<br/>font-size: 2rem;"]
-    D1 --> P["Property<br/>what to change"]
-    D1 --> V["Value<br/>what to change it to"]
-```
-
 - The __selector__ (`h1`) chooses which elements the rule applies to (Section 15 covers the many ways to select).
 - The __declaration block__ is everything between the curly braces `{ }`.
 - Each __declaration__ is a __property__ and a __value__ separated by a colon and ending with a semicolon: `property: value;`.
@@ -1138,18 +947,6 @@ __3. External stylesheet:__ in a separate `.css` file, linked from the `<head>`.
 | Recommended? | Only for quick tests (and some special cases) | Small demos, single-file examples | __Yes, for real projects__ |
 
 An external stylesheet is the most practical: all your pages link to the same file, so a single change affects the whole site, and the browser downloads it only once.
-
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart LR
-    I["index.html"] -->|"link"| CSS["css/styles.css<br/>one file, all the style rules"]
-    A["about.html"] -->|"link"| CSS
-    C["contact.html"] -->|"link"| CSS
-```
 
 Ps. There is also an `@import` rule that loads one CSS file from inside another. It works, but it makes browsers load files one after the other, which is slower, so prefer several `<link>` elements.
 
@@ -1212,25 +1009,8 @@ Look at the following HTML and how it is matched:
 </div>
 ```
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    CARD["div.card"] --> H2["h2"]
-    CARD --> P1["p<br/>First paragraph"]
-    CARD --> BODY["div.body"]
-    BODY --> P2["p<br/>Second paragraph"]
-    classDef both fill:#c8f7c5,stroke:#2e7d32,color:#000
-    classDef deep fill:#ffe9a8,stroke:#b8860b,color:#000
-    class P1 both
-    class P2 deep
-```
-
 - `.card p` selects __both__ paragraphs (descendants).
-- `.card > p` selects only the __first__ one, the direct child (green in the diagram).
+- `.card > p` selects only the __first__ one, the direct child of `.card`.
 - `h2 + p` selects the first paragraph, because it comes right after the `<h2>`.
 
 __Attribute selectors:__ Select elements by their attributes.
@@ -1330,20 +1110,9 @@ p { color: blue; }
 
 The "C" in CSS stands for __Cascading__: the set of rules that decides which declaration wins. In simplified form, the browser looks at three things, in this order:
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    A["Two declarations target the<br/>same property of the same element"] --> B["1. Importance<br/>Is one of them marked !important?"]
-    B -->|"Yes"| W1["That one wins<br/>(avoid using this)"]
-    B -->|"No, tie"| C["2. Specificity<br/>Which selector is more specific?"]
-    C -->|"One is more specific"| W2["The more specific selector wins"]
-    C -->|"Same specificity"| D["3. Source order<br/>Which one comes later?"]
-    D --> W3["The later declaration wins"]
-```
+1. __Importance:__ a declaration marked `!important` beats a normal one (avoid using it).
+2. __Specificity:__ when the importance is the same, the more specific selector wins.
+3. __Source order:__ when the specificity is the same too, the declaration that comes later wins.
 
 __Specificity:__ Every selector has a "weight" based on what it contains. The browser compares four counters from left to right, like comparing the digits of a number:
 
@@ -1389,19 +1158,6 @@ body {
   color: #333;                /* inherited by everything inside */
   border: 5px solid red;      /* NOT inherited */
 }
-```
-
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    BODY["body<br/>color: navy<br/>border: 5px solid"] -->|"color is inherited"| P["p<br/>text is navy<br/>no border"]
-    P -->|"color is inherited"| S["strong<br/>text is navy<br/>no border"]
-    classDef inherits fill:#d6e9ff,stroke:#1f5fa8,color:#000
-    class P,S inherits
 ```
 
 You can control inheritance with special keywords, usable on any property:
@@ -1456,21 +1212,6 @@ __Units:__ Many properties (`width`, `margin`, `font-size`...) need a number fol
 | `ch` | The width of the character "0" in the current font | Limiting line length (for example `max-width: 65ch`) |
 | `fr` | One fraction of the free space in a Grid | Grid columns (Section 23) |
 | (none) | A pure number | `line-height: 1.5`, `flex: 1` and `0` |
-
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart LR
-    A["Which unit should I use?<br/>What should the size follow?"]
-    A -->|"Nothing: always the same"| PX["px<br/>borders, shadows"]
-    A -->|"The user's font size setting"| REM["rem<br/>text and spacing"]
-    A -->|"This element's own text size"| EM["em<br/>padding of buttons"]
-    A -->|"The parent's size"| PC["%<br/>fluid widths"]
-    A -->|"The browser window"| VW["vw and vh<br/>big sections"]
-```
 
 By default browsers use a 16px root font size, so `1rem` = 16px, `1.5rem` = 24px and `0.5rem` = 8px. Many users change their browser's font size for readability, and sizes written in `rem` respect that choice, while sizes written in `px` don't. That is why `rem` is recommended for text.
 
@@ -1676,22 +1417,6 @@ __The cursor:__ `cursor: pointer` shows a hand over clickable things, and `curso
 
 Here is the most important idea in CSS layout: __every element on a page is a rectangular box__. A heading is a box, a paragraph is a box, even a single link or a letter inside a paragraph is a box. The __box model__ describes how the size of each box is built. From the inside out, a box has four layers:
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TB
-    subgraph MARGIN["MARGIN"]
-        subgraph BORDER["BORDER"]
-            subgraph PADDING["PADDING"]
-                CONTENT["CONTENT<br/>text, images, other elements<br/>(width and height)"]
-            end
-        end
-    end
-```
-
 | Layer | Property | What it does |
 |---|---|---|
 | __Content__ | `width`, `height` | The area where text and child elements are displayed |
@@ -1798,20 +1523,6 @@ __Normal flow:__ If you don't tell the browser otherwise, it lays out elements i
 | `fixed` | Removed from the flow and positioned relative to the __browser window__: it stays on screen while scrolling |
 | `sticky` | Behaves as `relative` until the user scrolls to a given threshold, then it "sticks" like `fixed` (but only within its parent) |
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart LR
-    Q["Do I need to move<br/>or pin an element?"] -->|"No"| S["static<br/>(the default: normal flow)"]
-    Q -->|"Nudge it a little"| R["relative<br/>(also a reference point<br/>for absolute children)"]
-    Q -->|"Place it over a parent"| A["absolute<br/>(out of the normal flow)"]
-    Q -->|"Always visible in the window"| F["fixed"]
-    Q -->|"Scrolls, then sticks"| ST["sticky"]
-```
-
 The offsets `top`, `right`, `bottom` and `left` say how far to move the element from the reference edge. `inset: 0` is a shorthand for all four at once.
 
 __Pattern 1: a badge on a card.__ The parent is `relative` so the child's `absolute` position is measured from the parent and not from the whole page.
@@ -1891,24 +1602,6 @@ You activate it with a single declaration on the __parent__ (the *flex container
 
 The items now sit side by side, instead of stacking. Flexbox thinks in terms of two axes:
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart LR
-    subgraph ROW["row (the default): main axis goes left to right"]
-        direction LR
-        R1["Item 1"] ~~~ R2["Item 2"] ~~~ R3["Item 3"]
-    end
-    subgraph COL["column: main axis goes top to bottom"]
-        direction TB
-        C1["Item 1"] ~~~ C2["Item 2"] ~~~ C3["Item 3"]
-    end
-    ROW ~~~ COL
-```
-
 - The __main axis__ is the direction in which items are placed (horizontal for `row`, vertical for `column`).
 - The __cross axis__ is perpendicular to it.
 
@@ -1925,18 +1618,10 @@ __Properties of the container:__
 
 The relationship between `justify-content` and `align-items` and the direction trips up every beginner, so remember: they are always about the __main__ and __cross__ axes, and the direction decides which is which.
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    D["flex-direction"] -->|"row (default)"| R["Main axis: horizontal<br/>Cross axis: vertical"]
-    D -->|"column"| C["Main axis: vertical<br/>Cross axis: horizontal"]
-    R --> RJ["justify-content: left and right<br/>align-items: up and down"]
-    C --> CJ["justify-content: up and down<br/>align-items: left and right"]
-```
+| `flex-direction` | Main axis | `justify-content` moves items | `align-items` moves items |
+|---|---|---|---|
+| `row` (default) | Horizontal | Left and right | Up and down |
+| `column` | Vertical | Up and down | Left and right |
 
 ```text
 justify-content for a row of three items (the container's width is the whole line):
@@ -2128,21 +1813,7 @@ To make it responsive, redefine the areas in a media query (Section 24), for exa
 
 __Aligning:__ Alignment properties work much like in Flexbox. `justify-items` and `align-items` align the content __inside each cell__ (horizontally and vertically), `justify-content` and `align-content` position the __whole grid__ inside the container when there is extra space, and `justify-self` and `align-self` override it for one item. The shorthand `place-items: center` centers items in their cells, and a neat trick for centering a single thing is `display: grid; place-items: center;`.
 
-__Flexbox or Grid?__ They are not rivals: use both, together.
-
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    Q["What are you laying out?"] --> A{"Rows AND columns<br/>that must line up?"}
-    A -->|"Yes: a page, a gallery,<br/>a dashboard"| G["Use CSS Grid"]
-    A -->|"No: a single line of items<br/>(menu, buttons, toolbar)"| F["Use Flexbox"]
-    G --> N["Inside each grid cell, use<br/>Flexbox for the small parts"]
-    F --> N
-```
+__Flexbox or Grid?__ They are not rivals: use both, together. A common pattern is to use Grid for the overall layout and Flexbox for the small parts inside each cell.
 
 | | Flexbox | Grid |
 |---|---|---|
@@ -2179,17 +1850,6 @@ img {
 ```
 
 __Mobile-first:__ The recommended approach is to write the styles for the __smallest__ screen first (which are usually the simplest: a single column) and then use `min-width` queries to add enhancements as the screen gets bigger. It leads to less code, a faster experience on phones and fewer overrides.
-
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    S["Base styles<br/>small screens<br/>1 column"] -->|"min-width: 600px"| M["Medium screens<br/>2 columns"]
-    M -->|"min-width: 900px"| L["Large screens<br/>3 columns"]
-```
 
 ```css
 /* Mobile first: one column by default */
@@ -2266,17 +1926,6 @@ The `transition` shorthand takes the property to animate, the duration, the timi
 }
 ```
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    N["Normal state<br/>color: green"] -->|"mouse enters (0.3s)"| H["Hover state<br/>color: dark green"]
-    H -->|"mouse leaves (0.3s)"| N
-```
-
 The transition is declared on the __normal__ state, so it works in both directions. The common timing functions are `ease` (the default: starts slow, speeds up and slows down at the end), `linear` (constant speed), `ease-in`, `ease-out` and `ease-in-out`. Not every property can be animated: numbers and colors can (`opacity`, `width`, `background-color`, `transform`...), but `display` can't. Avoid `transition: all`, because it animates things you didn't plan on.
 
 __Transforms:__ The `transform` property moves, rotates and resizes an element __visually__, without affecting the layout (the other elements don't move, because the browser still reserves the original space). This makes it perfect for animation.
@@ -2319,16 +1968,6 @@ __Keyframe animations:__ When you need something to run automatically, or with s
 .hero h1 {
   animation: fade-up 0.7s ease-out both;
 }
-```
-
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart LR
-    F["from (0%)<br/>invisible<br/>24px lower"] -->|"0.7s, ease-out"| T["to (100%)<br/>visible<br/>in place"]
 ```
 
 You can have as many steps as you like using percentages (`0%`, `50%`, `100%`):
@@ -2475,19 +2114,12 @@ select {
 
 __Organizing a stylesheet:__ As a project grows, a clear order helps. A common arrangement runs from the most general to the most specific, and from small screens to large ones:
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    A["1. Custom properties<br/>colors, spacing, fonts"] --> B["2. Reset and base<br/>body, headings, links"]
-    B --> C["3. Layout helpers<br/>container, sections"]
-    C --> D["4. Components<br/>buttons, cards, forms"]
-    D --> E["5. Page sections<br/>header, hero, footer"]
-    E --> F["6. Motion and<br/>special media queries"]
-```
+1. __Custom properties:__ colors, spacing and fonts.
+2. __Reset and base styles:__ `body`, headings and links.
+3. __Layout helpers:__ containers and sections.
+4. __Components:__ buttons, cards and forms.
+5. __Page sections:__ header, hero and footer.
+6. __Motion and special media queries:__ animations and `prefers-reduced-motion`.
 
 __Good habits:__
 
@@ -2506,7 +2138,7 @@ Time to put everything together. We'll build a complete, responsive landing page
 
 ![The finished Sprout landing page](img/landing-page-preview.png)
 
-The finished project lives in the [landing-page](landing-page) folder of this repository. Open `landing-page/index.html` in your browser to see the end result, but don't copy it: the idea is for you to type it, step by step, in a new folder of your own, and to experiment along the way.
+The finished project lives in the [landing-page](landing-page) folder of this tutorial. Open `landing-page/index.html` in your browser to see the end result, but don't copy it: the idea is for you to type it, step by step, in a new folder of your own, and to experiment along the way.
 
 __What you will practice:__ the document structure and semantic elements (Sections 8 and 11), links, images and paths (Section 10), forms and `<details>` (Section 12), selectors and the cascade (Sections 15 and 16), colors, units and typography (Sections 17 to 19), the box model (Section 20), positioning (Section 21), Flexbox (Section 22), Grid (Section 23), media queries (Section 24), transitions and animations (Section 25) and custom properties (Section 26).
 
@@ -2514,20 +2146,15 @@ __What you will practice:__ the document structure and semantic elements (Sectio
 
 Professionals never start with the code. Spend five minutes deciding __what goes on the page, in what order__ and __how it should look__.
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    H["Header<br/>logo, 3 links, a button<br/>(stays visible while scrolling)"] --> HE["Hero<br/>headline, short text, 2 buttons<br/>and an illustration"]
-    HE --> F["Features<br/>6 cards in a grid"]
-    F --> HW["How it works<br/>3 numbered steps"]
-    HW --> FAQ["FAQ<br/>4 questions that open and close"]
-    FAQ --> CTA["Call to action<br/>an email form"]
-    CTA --> FT["Footer<br/>copyright and links"]
-```
+Our page will have these parts, from top to bottom:
+
+1. __Header:__ a logo, 3 links and a button (it stays visible while scrolling).
+2. __Hero:__ a headline, a short text, 2 buttons and an illustration.
+3. __Features:__ 6 cards in a grid.
+4. __How it works:__ 3 numbered steps.
+5. __FAQ:__ 4 questions that open and close.
+6. __Call to action:__ an email form.
+7. __Footer:__ the copyright and links.
 
 __The look:__ we want it friendly, green and airy. We'll decide the main values now and store them as custom properties (Section 26) so they are easy to change later:
 
@@ -2570,7 +2197,7 @@ landing-page/
     └── favicon.svg
 ```
 
-Create `index.html` and `css/styles.css` as empty files. The two images are SVG files, which are actually text files describing shapes. Copy them from the [landing-page/images](landing-page/images) folder of this repository (open them in your editor if you are curious: SVG is just markup, like HTML).
+Create `index.html` and `css/styles.css` as empty files. The two images are SVG files, which are actually text files describing shapes. Copy them from the [landing-page/images](landing-page/images) folder of this tutorial (open them in your editor if you are curious: SVG is just markup, like HTML).
 
 #### Step 3 - The HTML skeleton
 
@@ -3519,7 +3146,7 @@ A page is not finished until you have tested it. Go through this checklist:
 6. __Validate the HTML__ with the W3C Nu HTML Checker (validator.w3.org/nu) by pasting your code in.
 7. __Run Lighthouse__ in DevTools for a quick report on accessibility and best practices.
 8. __Remove the stylesheet__ temporarily (comment out the `<link>`): the content should still make sense.
-9. If your page looks different from the one in the repository, compare your files with the [landing-page](landing-page) folder: DevTools is great for spotting which rule is missing.
+9. If your page looks different from the finished one, compare your files with the [landing-page](landing-page) folder: DevTools is great for spotting which rule is missing.
 
 #### Step 16 - Where to go from here
 
@@ -3530,7 +3157,7 @@ You have built a complete page! Here are some ideas to make it your own:
 - Add a dark mode by redefining the color custom properties inside `@media (prefers-color-scheme: dark)` (Section 26).
 - Add a "skip to main content" link at the top, visible only when it gets keyboard focus.
 - Add more pages (`about.html`, `contact.html`) that share the same `styles.css`, with a navigation that links them together (Sections 10 and 14).
-- Put your page online for free (see the BONUS section) and share it with the world.
+- Put your page online (see the BONUS section) and share it with the world.
 - When you are ready for the next step, learn how to make pages interactive with JavaScript in the [JavaScript quickstart](https://github.com/renatolinsdigital/javascript-quickstart).
 
 ---
@@ -3984,43 +3611,25 @@ To customize the style, create a __.prettierrc__ file in the root of the project
 }
 ```
 
-3. __Putting your page on the internet with GitHub Pages__
+3. __Putting your page on the internet__
 
-You can host a static site (everything we built here is one!) for free with __GitHub Pages__. The page will have a public address such as `https://your-username.github.io/your-repository/`.
+A static site (and everything we built here is one!) is just a folder of files, so publishing it means copying that folder to a web server that is always connected to the internet. Several services can host static sites, some of them with free plans:
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    A["Your folder<br/>with index.html"] -->|"git commit"| B["Local git<br/>repository"]
-    B -->|"git push"| C["Repository<br/>on GitHub"]
-    C -->|"Settings, then Pages"| D["GitHub Pages<br/>publishes the files"]
-    D --> E["Public address<br/>anyone can visit"]
-```
+* __Netlify:__ drag and drop your project folder onto its "Netlify Drop" page and it gives you a public address.
 
-a. Create a free account at __github.com__ and a new __public__ repository (for example `my-landing-page`).
+* __Cloudflare Pages:__ it offers a "direct upload" option, where you send your project folder from the browser.
 
-b. Make sure the file that you want as your home page is called `index.html` and is in the root of the repository (or in a folder that you will choose in the next step).
+* __Traditional web hosting:__ most hosting companies let you upload files with an FTP or SFTP program, normally into a folder such as `public_html`.
 
-c. In your project folder, open a terminal and run these commands (replace the address with the one GitHub shows you):
+Whichever you choose, keep these points in mind:
 
-```bash
-git init
-git add .
-git commit -m "My first website"
-git branch -M main
-git remote add origin https://github.com/your-username/my-landing-page.git
-git push -u origin main
-```
+* The file you want as your home page must be called `index.html` and sit in the root of the folder you upload (Section 2).
 
-d. On GitHub, open the repository's __Settings > Pages__, choose __Deploy from a branch__, select the `main` branch and the `/ (root)` folder, and save.
+* Use relative paths (Section 10), so links, images and stylesheets keep working after the move. A `404` in the *Network* panel (Section 6) tells you which file the browser couldn't find.
 
-e. Wait a minute or two. GitHub shows the address of your site at the top of that same page. Every time you push a change, the site updates automatically.
+* Test the published address on your phone, too.
 
-Other free options that let you publish a folder of static files (some by simply dragging and dropping it into the browser) include __Netlify__, __Cloudflare Pages__ and __Vercel__. If you want your own address, such as `www.mysite.com`, you can buy a domain name from a registrar and point it to your hosting.
+* If you want your own address, such as `www.mysite.com`, you can buy a domain name from a registrar and point it to your hosting.
 
 4. __Useful resources__
 
@@ -4037,18 +3646,9 @@ Other free options that let you publish a folder of static files (some by simply
 
 5. __What to learn next__
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 1000
----
-flowchart TD
-    A["HTML and CSS<br/>(you are here)"] --> B["Accessibility and<br/>modern CSS<br/>container queries, nesting"]
-    B --> C["JavaScript<br/>makes pages interactive"]
-    C --> D["Git and GitHub<br/>version control"]
-    D --> E["A framework<br/>such as React or Vue"]
-```
+- __Accessibility and modern CSS:__ for example container queries and CSS nesting.
+- __JavaScript:__ it makes your pages interactive.
+- __A framework__ such as React or Vue.
 
 The best way to improve is to __build things__. Recreate pages that you like (just for practice), make a portfolio, change the Sprout project until it is yours, and use DevTools to explore how other sites are built. When you feel comfortable, continue with the [JavaScript quickstart](https://github.com/renatolinsdigital/javascript-quickstart) to make your pages interactive.
 

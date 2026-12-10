@@ -838,6 +838,7 @@ flowchart TB
             direction LR
             ART["article<br/>sections of content"]
             ASD["aside<br/>related extras"]
+            ART ~~~ ASD
         end
         FTR["footer<br/>copyright and links"]
         HDR ~~~ MAIN ~~~ FTR
@@ -1682,9 +1683,9 @@ config:
     wrappingWidth: 1000
 ---
 flowchart TB
-    subgraph MARGIN["MARGIN - transparent space outside the border"]
-        subgraph BORDER["BORDER - the edge of the box"]
-            subgraph PADDING["PADDING - space between the content and the border"]
+    subgraph MARGIN["MARGIN"]
+        subgraph BORDER["BORDER"]
+            subgraph PADDING["PADDING"]
                 CONTENT["CONTENT<br/>text, images, other elements<br/>(width and height)"]
             end
         end

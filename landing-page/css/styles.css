@@ -1,0 +1,572 @@
+/* ==========================================================================
+   Sprout landing page
+   ========================================================================== */
+
+/* 1. Design tokens (custom properties)
+   ========================================================================== */
+:root {
+  --color-primary: #1f7a4d;
+  --color-primary-dark: #155c39;
+  --color-accent: #f6c445;
+  --color-accent-dark: #e5b02e;
+  --color-bg: #ffffff;
+  --color-surface: #f2f8f4;
+  --color-text: #1b2a22;
+  --color-muted: #55665c;
+  --color-border: #d9e6dd;
+
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+
+  --radius: 0.75rem;
+  --shadow: 0 4px 14px rgb(27 42 34 / 0.08);
+
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+
+  --container-width: 70rem;
+}
+
+/* 2. Reset and base styles
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* 3. Layout helpers
+   ========================================================================== */
+.container {
+  width: min(100% - 2rem, var(--container-width));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-xl);
+  scroll-margin-top: 5rem;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  text-align: center;
+}
+
+.section-intro {
+  max-width: 40rem;
+  margin: var(--space-sm) auto var(--space-lg);
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 4. Buttons
+   ========================================================================== */
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.button-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.button-primary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.button-secondary {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.button-secondary:hover {
+  background-color: var(--color-surface);
+}
+
+.button-accent {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.button-accent:hover {
+  background-color: var(--color-accent-dark);
+}
+
+/* 5. Header and navigation
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: rgb(255 255 255 / 0.95);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block: 0.75rem;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-primary);
+}
+
+.nav-list {
+  display: none;
+  gap: var(--space-lg);
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav-list a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+@media (min-width: 700px) {
+  .nav-list {
+    display: flex;
+  }
+}
+
+/* 6. Hero
+   ========================================================================== */
+.hero {
+  padding-block: var(--space-xl);
+  background: linear-gradient(180deg, var(--color-surface), var(--color-bg));
+}
+
+.hero-inner {
+  display: grid;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.eyebrow {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.hero h1 {
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+}
+
+.hero-lead {
+  max-width: 36rem;
+  font-size: 1.125rem;
+  color: var(--color-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 800px) {
+  .hero-inner {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+/* 7. Features
+   ========================================================================== */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: var(--space-md);
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: var(--space-lg) 1.5rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: var(--space-md);
+  font-size: 1.5rem;
+  background-color: #ffffff;
+  border-radius: 50%;
+}
+
+.card h3 {
+  margin-bottom: var(--space-sm);
+  font-size: 1.25rem;
+}
+
+.card p {
+  color: var(--color-muted);
+}
+
+/* 8. How it works
+   ========================================================================== */
+.how {
+  background-color: var(--color-surface);
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-lg);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding-left: 4rem;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.steps h3 {
+  margin-bottom: 0.25rem;
+  font-size: 1.25rem;
+}
+
+.steps p {
+  color: var(--color-muted);
+}
+
+@media (min-width: 800px) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 9. FAQ
+   ========================================================================== */
+.faq-list {
+  display: grid;
+  gap: var(--space-sm);
+  max-width: 45rem;
+  margin: var(--space-lg) auto 0;
+}
+
+.faq-item {
+  padding: 0 1.25rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  padding-bottom: 1rem;
+  color: var(--color-muted);
+}
+
+/* 10. Call to action and signup form
+   ========================================================================== */
+.cta {
+  padding-block: var(--space-xl);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  text-align: center;
+  scroll-margin-top: 5rem;
+}
+
+.cta-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.cta h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.cta :focus-visible {
+  outline-color: var(--color-accent);
+}
+
+.signup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  max-width: 28rem;
+}
+
+.signup input {
+  padding: 0.75rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  color: var(--color-text);
+}
+
+.signup input::placeholder {
+  color: var(--color-muted);
+}
+
+.form-note {
+  font-size: 0.875rem;
+}
+
+@media (min-width: 600px) {
+  .signup {
+    flex-direction: row;
+  }
+
+  .signup input {
+    flex: 1;
+  }
+}
+
+/* 11. Footer
+   ========================================================================== */
+.site-footer {
+  padding-block: var(--space-lg);
+  background-color: var(--color-text);
+  color: #d7e3db;
+  font-size: 0.9rem;
+}
+
+.site-footer a {
+  color: #ffffff;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  gap: var(--space-md);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 700px) {
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* 12. Motion: transitions and animations
+   ========================================================================== */
+.button {
+  transition: background-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.15);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgb(27 42 34 / 0.14);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.hero-text > * {
+  animation: fade-up 0.7s ease-out both;
+}
+
+.hero-text > :nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.hero-text > :nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.hero-text > :nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.hero-image {
+  animation: float 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

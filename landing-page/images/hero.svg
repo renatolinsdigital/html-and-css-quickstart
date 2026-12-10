@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" width="480" height="420" role="img" aria-labelledby="title">
+  <title id="title">A leafy plant growing in a terracotta pot, with a sun in the corner</title>
+
+  <!-- Soft background shape -->
+  <ellipse cx="240" cy="215" rx="205" ry="190" fill="#e3f1e8" />
+
+  <!-- Sun -->
+  <circle cx="392" cy="86" r="54" fill="#f6c445" opacity="0.3" />
+  <circle cx="392" cy="86" r="34" fill="#f6c445" />
+
+  <!-- Water drops -->
+  <g fill="#6ec6ff">
+    <path transform="translate(92 168)" d="M0 -16 C9 -3 12 4 0 12 C-12 4 -9 -3 0 -16 Z" />
+    <path transform="translate(66 222) scale(0.8)" d="M0 -16 C9 -3 12 4 0 12 C-12 4 -9 -3 0 -16 Z" />
+    <path transform="translate(112 252) scale(0.65)" d="M0 -16 C9 -3 12 4 0 12 C-12 4 -9 -3 0 -16 Z" />
+  </g>
+
+  <!-- Ground shadow -->
+  <ellipse cx="240" cy="394" rx="104" ry="11" fill="#1b2a22" opacity="0.1" />
+
+  <!-- Stem -->
+  <path d="M240 290 C240 235 236 190 240 128" fill="none" stroke="#1f7a4d" stroke-width="8" stroke-linecap="round" />
+
+  <!-- Leaves: each one is a lens shape that is moved and rotated into place -->
+  <g>
+    <g transform="translate(240 250) rotate(-28)">
+      <path d="M0 0 C30 -44 98 -44 132 0 C98 44 30 44 0 0 Z" fill="#2f9e63" />
+      <path d="M6 0 L118 0" stroke="#1f7a4d" stroke-width="3" stroke-linecap="round" opacity="0.55" />
+    </g>
+    <g transform="translate(240 222) rotate(-152)">
+      <path d="M0 0 C30 -44 98 -44 132 0 C98 44 30 44 0 0 Z" fill="#47b378" />
+      <path d="M6 0 L118 0" stroke="#1f7a4d" stroke-width="3" stroke-linecap="round" opacity="0.55" />
+    </g>
+    <g transform="translate(240 190) rotate(-48) scale(0.88)">
+      <path d="M0 0 C30 -44 98 -44 132 0 C98 44 30 44 0 0 Z" fill="#47b378" />
+      <path d="M6 0 L118 0" stroke="#1f7a4d" stroke-width="3" stroke-linecap="round" opacity="0.55" />
+    </g>
+    <g transform="translate(240 168) rotate(-132) scale(0.88)">
+      <path d="M0 0 C30 -44 98 -44 132 0 C98 44 30 44 0 0 Z" fill="#2f9e63" />
+      <path d="M6 0 L118 0" stroke="#1f7a4d" stroke-width="3" stroke-linecap="round" opacity="0.55" />
+    </g>
+    <g transform="translate(240 132) rotate(-90) scale(0.78)">
+      <path d="M0 0 C30 -44 98 -44 132 0 C98 44 30 44 0 0 Z" fill="#59c186" />
+      <path d="M6 0 L118 0" stroke="#1f7a4d" stroke-width="3" stroke-linecap="round" opacity="0.55" />
+    </g>
+  </g>
+
+  <!-- Pot -->
+  <path d="M172 306 L308 306 L292 388 Q291 394 285 394 L195 394 Q189 394 188 388 Z" fill="#d9784a" />
+  <path d="M180 346 L300 346" stroke="#c4633a" stroke-width="6" opacity="0.5" />
+  <rect x="160" y="286" width="160" height="28" rx="9" fill="#e58a5c" />
+  <ellipse cx="240" cy="289" rx="72" ry="6" fill="#5b3a29" />
+</svg>
